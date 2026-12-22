@@ -40,6 +40,8 @@ public class MainActivity extends Activity {
         settings.setSupportZoom(true);
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
+        settings.setSupportMultipleWindows(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -55,6 +57,43 @@ public class MainActivity extends Activity {
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
+            // Linki z target="_blank" (wiekszosc linkow zewnetrznych na stronie)
+            // otwieraja sie przez window.open — bez tej obslugi stukniecie
+            // w taki link nie robilo nic. Przechwytujemy adres z tymczasowego
+            // WebView i kierujemy go przez handleUrl, tak jak zwykle linki.
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog,
+                                          boolean isUserGesture,
+                                          android.os.Message resultMsg) {
+                WebView temp = new WebView(MainActivity.this);
+                temp.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v,
+                                                            WebResourceRequest request) {
+                        Uri uri = request.getUrl();
+                        if (!handleUrl(uri)) {
+                            webView.loadUrl(uri.toString());
+                        }
+                        return true;
+                    }
+
+                    @SuppressWarnings("deprecation")
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                        Uri uri = Uri.parse(url);
+                        if (!handleUrl(uri)) {
+                            webView.loadUrl(url);
+                        }
+                        return true;
+                    }
+                });
+                WebView.WebViewTransport transport =
+                        (WebView.WebViewTransport) resultMsg.obj;
+                transport.setWebView(temp);
+                resultMsg.sendToTarget();
+                return true;
+            }
+
             @Override
             public boolean onShowFileChooser(WebView view,
                                              ValueCallback<Uri[]> callback,
