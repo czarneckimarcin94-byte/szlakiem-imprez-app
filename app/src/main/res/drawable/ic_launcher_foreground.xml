@@ -1,0 +1,51 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- gwiazdka -->
+    <path
+        android:fillColor="#F6A93B"
+        android:pathData="M54.0,12.5 L56.6,19.4 L64.0,19.8 L58.2,24.4 L60.2,31.5 L54.0,27.4 L47.8,31.5 L49.8,24.4 L44.0,19.8 L51.4,19.4 Z" />
+    <!-- uchwyt kamery -->
+    <path
+        android:fillColor="#F6A93B"
+        android:pathData="M43,43 v-5 a4,4 0 0 1 4,-4 h13 a4,4 0 0 1 4,4 v5 Z" />
+    <!-- korpus kamery -->
+    <path
+        android:fillColor="#F6A93B"
+        android:pathData="M30,41 h44 a7,7 0 0 1 7,7 v21 a7,7 0 0 1 -7,7 H30 a7,7 0 0 1 -7,-7 V48 a7,7 0 0 1 7,-7 Z" />
+    <!-- boczny wizjer -->
+    <path
+        android:fillColor="#F6A93B"
+        android:pathData="M84,48 L94,53.5 V66.5 L84,72 Z" />
+    <!-- obiektyw: pierscien granatowy -->
+    <path
+        android:fillColor="#0B2B5B"
+        android:pathData="M39.0,59 a13,13 0 1,0 26.0,0 a13,13 0 1,0 -26.0,0 Z" />
+    <!-- obiektyw: pierscien pomaranczowy -->
+    <path
+        android:fillColor="#F6A93B"
+        android:pathData="M42.5,59 a9.5,9.5 0 1,0 19.0,0 a9.5,9.5 0 1,0 -19.0,0 Z" />
+    <!-- obiektyw: srodek granatowy -->
+    <path
+        android:fillColor="#0B2B5B"
+        android:pathData="M46.5,59 a5.5,5.5 0 1,0 11.0,0 a5.5,5.5 0 1,0 -11.0,0 Z" />
+    <!-- obiektyw: refleks -->
+    <path
+        android:fillColor="#FFD9A0"
+        android:pathData="M46.4,55 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z" />
+    <!-- luk drogi -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F6A93B"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M21,82 a38,38 0 0 0 66,0" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F6A93B"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M33,88 a28,28 0 0 0 42,0" />
+</vector>
